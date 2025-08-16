@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h2 class="text-primary">
+                        <i class="fas fa-qrcode me-2"></i>Advance Payment
+                    </h2>
+                    <p class="lead">Complete your advance payment of ₹100 to confirm your order</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Order Number:</strong> {{ order.order_number }}
+                    <br>
+                    <strong>Total Amount:</strong> ₹{{ "%.2f"|format(order.total_amount) }}
+                    <br>
+                    <strong>Advance Payment:</strong> ₹{{ "%.2f"|format(order.advance_paid) }}
+                    <br>
+                    <strong>Remaining Amount:</strong> ₹{{ "%.2f"|format(order.remaining_amount) }}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-qrcode me-2"></i>Scan QR Code
+                                </h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <!-- QR Code Image -->
+                                <div class="text-center mb-3">
+                                    <img src="{{ url_for('static', filename='images/payment_qr.jpeg') }}" 
+                                         alt="Payment QR Code" 
+                                         class="img-fluid rounded" 
+                                         style="max-width: 300px; max-height: 300px; border: 2px solid #e9ecef;">
+                                    <p class="mt-3 text-muted">Scan this QR code to pay ₹100</p>
+                                </div>
+                                
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Important:</strong> Please scan the QR code and pay exactly ₹100 as advance payment.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-upload me-2"></i>Payment Details
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form method="POST" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label for="utr_number" class="form-label">
+                                            <strong>UTR Number *</strong>
+                                        </label>
+                                        <input type="text" class="form-control" id="utr_number" name="utr_number" 
+                                               placeholder="Enter UTR number from your payment" required>
+                                        <small class="form-text text-muted">
+                                            Enter the UTR (Unique Transaction Reference) number from your payment confirmation.
+                                        </small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="payment_screenshot" class="form-label">
+                                            <strong>Payment Screenshot *</strong>
+                                        </label>
+                                        <input type="file" class="form-control" id="payment_screenshot" name="payment_screenshot" 
+                                               accept="image/*" required>
+                                        <small class="form-text text-muted">
+                                            Upload a screenshot of your payment confirmation (JPG, PNG, GIF - Max 16MB).
+                                        </small>
+                                    </div>
+
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        <strong>Payment Instructions:</strong>
+                                        <ul class="mb-0 mt-2">
+                                            <li>Scan the QR code above</li>
+                                            <li>Pay exactly ₹100 as advance payment</li>
+                                            <li>Note down the UTR number</li>
+                                            <li>Take a screenshot of payment confirmation</li>
+                                            <li>Fill the form and submit</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-paper-plane me-2"></i>Submit Payment Details
+                                        </button>
+                                        <a href="{{ url_for('my_orders') }}" class="btn btn-outline-secondary">
+                                            <i class="fas fa-arrow-left me-2"></i>Back to My Orders
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-info-circle me-2"></i>Order Summary
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Order Date:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                                    <p><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+                                    <p><strong>Phone:</strong> {{ order.phone }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Payment Method:</strong> QR Code (Advance Payment)</p>
+                                    <p><strong>Status:</strong> 
+                                        <span class="badge bg-warning">Payment Pending</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

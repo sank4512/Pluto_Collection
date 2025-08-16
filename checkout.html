@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-credit-card me-2"></i>Checkout
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-4">Shipping Information</h5>
+                
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="address" class="form-label">Shipping Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="3" required 
+                                      placeholder="Enter your complete shipping address"></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required
+                                   placeholder="Enter your phone number">
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Payment Method:</strong> QR Code Payment with Advance Payment
+                        <br>
+                        <small>After placing your order, you'll be redirected to a payment page where you can scan a QR code to pay ₹100 advance.</small>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check me-2"></i>Place Order & Proceed to Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Order Summary</h5>
+                
+                {% for product in products %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ product.name }} (x{{ product.quantity }})</span>
+                    <span>₹{{ "%.2f"|format(product.price * product.quantity) }}</span>
+                </div>
+                {% endfor %}
+                
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <span>₹{{ "%.2f"|format(total) }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping:</span>
+                    <span>Free</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Total Amount:</strong>
+                    <strong>₹{{ "%.2f"|format(total) }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Advance Payment:</span>
+                    <span class="text-success">₹100.00</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Remaining Amount:</span>
+                    <span class="text-warning">₹{{ "%.2f"|format(total - 100) }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="fas fa-shield-alt text-success me-2"></i>Secure Checkout
+                </h6>
+                <p class="card-text small text-muted">
+                    Your order information is protected with industry-standard encryption.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

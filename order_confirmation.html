@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    {% if order.payment_verified %}
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    {% elif order.status == 'payment_pending' %}
+                        <i class="fas fa-clock text-warning" style="font-size: 4rem;"></i>
+                    {% else %}
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    {% endif %}
+                </div>
+                
+                {% if order.payment_verified %}
+                    <h2 class="text-success mb-3">Order Confirmed!</h2>
+                    <p class="lead">Thank you for your order. Payment verified and we'll process it right away.</p>
+                {% elif order.status == 'payment_pending' %}
+                    <h2 class="text-warning mb-3">Payment Submitted!</h2>
+                    <p class="lead">Your payment details have been submitted. Admin will verify and confirm your order.</p>
+                {% else %}
+                    <h2 class="text-success mb-3">Order Confirmed!</h2>
+                    <p class="lead">Thank you for your order. We'll process it right away.</p>
+                {% endif %}
+                
+                <div class="alert alert-info">
+                    <strong>Order Number:</strong> {{ order.order_number }}
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Order Details</h5>
+                        <p><strong>Date:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                        <p><strong>Status:</strong> 
+                            {% if order.payment_verified %}
+                                <span class="badge bg-success">Payment Verified</span>
+                            {% elif order.status == 'payment_pending' %}
+                                <span class="badge bg-warning">Payment Pending Verification</span>
+                            {% else %}
+                                <span class="badge bg-warning">{{ order.status.title() }}</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Total Amount:</strong> ₹{{ "%.2f"|format(order.total_amount) }}</p>
+                        <p><strong>Advance Paid:</strong> <span class="text-success">₹{{ "%.2f"|format(order.advance_paid) }}</span></p>
+                        <p><strong>Remaining Amount:</strong> <span class="text-warning">₹{{ "%.2f"|format(order.remaining_amount) }}</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Shipping Information</h5>
+                        <p><strong>Address:</strong> {{ order.shipping_address }}</p>
+                        <p><strong>Phone:</strong> {{ order.phone }}</p>
+                        <p><strong>Payment:</strong> QR Code (₹100 Advance)</p>
+                        {% if order.utr_number %}
+                        <p><strong>UTR Number:</strong> {{ order.utr_number }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if order.status == 'payment_pending' %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Payment Status:</strong> Your payment details have been submitted and are pending admin verification. 
+                    You will receive confirmation once the payment is verified.
+                </div>
+                {% elif order.payment_verified %}
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Payment Verified:</strong> Your advance payment has been verified by admin. 
+                    The remaining amount of ₹{{ "%.2f"|format(order.remaining_amount) }} will be collected on delivery.
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Payment Information:</strong> You have paid ₹{{ "%.2f"|format(order.advance_paid) }} as advance payment. 
+                    The remaining amount of ₹{{ "%.2f"|format(order.remaining_amount) }} will be collected when your order is delivered.
+                </div>
+                {% endif %}
+                
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Order Items</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in order_items %}
+                        <div class="row align-items-center mb-2">
+                            <div class="col-md-6">
+                                <strong>{{ item.product.name }}</strong>
+                            </div>
+                            <div class="col-md-2">
+                                Qty: {{ item.quantity }}
+                            </div>
+                            <div class="col-md-2">
+                                ₹{{ "%.2f"|format(item.price) }}
+                            </div>
+                            <div class="col-md-2">
+                                ₹{{ "%.2f"|format(item.price * item.quantity) }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('my_orders') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-history me-2"></i>View My Orders
+                    </a>
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">
+                        <i class="fas fa-home me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% else %}
+        <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 400px;">
+            <i class="fas fa-image text-muted" style="font-size: 4rem;"></i>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-6">
+        <h1 class="mb-3">{{ product.name }}</h1>
+        <p class="text-muted mb-3">{{ product.description }}</p>
+        
+        <div class="mb-3">
+            <span class="badge bg-secondary">{{ product.category }}</span>
+        </div>
+        
+        <div class="mb-4">
+            <h3 class="text-primary">₹{{ "%.2f"|format(product.price) }}</h3>
+            <small class="text-muted">Stock: {{ product.stock }} units available</small>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Products
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
